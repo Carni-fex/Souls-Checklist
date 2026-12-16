@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Souls Checklist – Einstellungen</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="settings-page">
+  <main class="settings-shell">
+    <header class="settings-heading"><p class="eyebrow">OBS BROWSER SOURCE</p><h1>Souls Checklist</h1><p>Verbinde eine öffentliche Google-Tabelle und erstelle deine persönliche Overlay-URL.</p></header>
+    <section class="settings-card">
+      <h2>1. Google Sheets</h2>
+      <label>Spreadsheet-ID<input id="sheetId" placeholder="ID aus der Google-Sheets-URL"></label>
+      <label>Tabellenblattname<input id="sheetName" value="Checklist" placeholder="z. B. Checklist"></label>
+      <p class="hint">Die Tabelle muss mindestens für „Jeder mit dem Link – Betrachter“ freigegeben sein. Die Anwendung liest die Tabelle nur aus.</p>
+      <button id="testButton" class="secondary">Verbindung testen</button><span id="testStatus" class="status"></span>
+    </section>
+    <section class="settings-card">
+      <h2>2. Darstellung</h2>
+      <div class="settings-grid">
+        <label>Schrift<select id="font"><option value="cinzel">Cinzel / Soulslike</option><option value="garamond">Cormorant Garamond</option><option value="serif">Klassische Serifenschrift</option></select></label>
+        <label>Schriftgröße<select id="fontSize"><option value="small">Klein (16 px)</option><option value="medium" selected>Mittel (18 px)</option><option value="large">Groß (20 px)</option><option value="xlarge">Größer (22 px)</option><option value="xxlarge">Sehr groß (24 px)</option></select></label>
+        <label>Fortschrittsbalken<select id="progress"><option value="health">Health – Rot</option><option value="stamina">Stamina – Grün</option><option value="mana">Mana – Blau</option><option value="off">Aus</option></select></label>
+        <label>Fortschrittstitel<input id="progressLabel" value="Gesamtpunkte"></label>
+        <label>Aktualisierung (Sek.)<input id="refresh" type="number" min="5" max="300" value="15"></label>
+        <label>Kategorien<select id="categoryMode"><option value="cycle">Automatisch wechseln</option><option value="collapsed">Alle eingeklappt</option><option value="expanded">Alle ausgeklappt</option></select></label>
+        <label>Aufklappdauer (Sek.)<input id="cycleSeconds" type="number" min="2" max="120" value="8"></label>
+        <label>Scrollen<select id="scroll"><option value="auto">Automatisch</option><option value="off">Aus</option></select></label>
+        <label>Scrollgeschwindigkeit<select id="scrollSpeed"><option value="slow">Langsam</option><option value="normal" selected>Normal</option><option value="fast">Schnell</option></select></label>
+        <label>Erledigte Einträge<select id="showDone"><option value="yes">Anzeigen</option><option value="no">Ausblenden</option></select></label>
+        <label>Abgeschlossene Kategorien<select id="showComplete"><option value="yes">Anzeigen</option><option value="no">Ausblenden</option></select></label>
+        <label>Max. Overlay-Höhe (px)<input id="maxHeight" type="number" min="100" max="2000" value="700"></label>
+        <label>Maximale Breite (px)<input id="maxWidth" type="number" min="160" max="1920" value="600"></label>
+      </div>
+      <button id="generateButton">OBS-URL erstellen</button>
+      <div id="urlResult" class="url-result" hidden><label>Deine Browserquellen-URL<textarea id="generatedUrl" rows="3" readonly></textarea></label><button id="copyButton" class="secondary">URL kopieren</button><p class="hint">Für OBS: Quelle „Browser“ hinzufügen, URL einfügen und Breite/Höhe passend einstellen. Hintergrund bleibt transparent.</p></div>
+    </section>
+    <section class="settings-card"><h2>3. Tabellenformat</h2><p>Die Vorlage benötigt drei Spalten: <strong>Kategorie</strong>, <strong>Eintrag</strong> und <strong>Erledigt</strong>. Die dritte Spalte enthält echte Google-Sheets-Checkboxen. Eine vierte optionale Spalte <strong>Anzeigen</strong> kann genutzt werden, um einzelne Zeilen auszublenden.</p><a href="template/checklist-template.csv" download>CSV-Vorlage herunterladen</a></section>
+    <footer>Souls Checklist · Erste Version · Transparenter OBS-Renderer</footer>
+  </main>
+  <script src="js/settings.js"></script>
+</body></html>
